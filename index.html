@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button id="launchChatButton" onclick="launchChat()" disabled>Loading Support...</button>
+
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US'; 
+
+                embeddedservice_bootstrap.init(
+                    '00Df600000G7gVx',
+                    'VipCars',
+                    'https://enterprise-force-4968.my.site.com/ESWVipCars1768309160177',
+                    {
+                        scrt2URL: 'https://enterprise-force-4968.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
+
+        // 2. Add Event Listener for when the API is actually ready
+        window.addEventListener("onEmbeddedMessagingReady", () => {
+            console.log("Messaging API is ready!");
+            
+            // Enable the button now that utilAPI is available
+            const btn = document.getElementById("launchChatButton");
+            btn.disabled = false;
+            btn.innerText = "Click to contact support";
+        });
+
+    </script>
+    
+    <script type='text/javascript' src='https://enterprise-force-4968.my.site.com/ESWVipCars1768309160177/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+    <script>
+        function launchChat() {
+            // 3. Safety check before calling the API
+            if (window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI) {
+                
+                embeddedservice_bootstrap.utilAPI.launchChat()
+                    .then(() => {
+                        console.log("Chat launched successfully");
+                    }).catch((error) => {
+                        console.error("Error launching chat:", error);
+                    });
+
+            } else {
+                console.warn("Embedded Messaging API is not ready yet.");
+            }
+        }
+    </script>
+</body>
+</html>
